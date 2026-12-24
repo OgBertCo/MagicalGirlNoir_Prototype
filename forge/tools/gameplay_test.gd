@@ -53,7 +53,7 @@ func _ready() -> void:
 	var fails := results.filter(func(r: Array) -> bool: return not r[1]).size()
 	print("gameplay test: %d checks, %d failed" % [results.size(), fails])
 	if not Game.args.has("autoshot"):
-		get_tree().quit(1 if fails > 0 else 0)
+		Game.quit(1 if fails > 0 else 0)
 
 
 func check(name: String, ok: bool) -> void:

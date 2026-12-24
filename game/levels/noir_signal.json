@@ -1,0 +1,201 @@
+{
+  "id": "noir_signal",
+  "name": "Please Hold",
+  "runner": "rina",
+  "camera": "fp",
+  "mode": "mission",
+  "themes": [
+    "studio"
+  ],
+  "roof_default": true,
+  "auto_lights": true,
+  "auto_light_step": 3,
+  "rots": {
+    "0:4:1": 2,
+    "0:10:1": 2,
+    "0:3:4": 2,
+    "0:7:4": 2,
+    "0:11:4": 2,
+    "0:7:6": 2,
+    "0:2:8": 2,
+    "0:11:8": 2
+  },
+  "opts": {
+    "0:2:5": {
+      "amount": 45
+    },
+    "0:7:9": {
+      "amount": 45
+    },
+    "0:11:10": {
+      "amount": 45
+    }
+  },
+  "props": [
+    {
+      "prop": "speaker",
+      "pos": [7.5, 0, 4.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [13.5, 0, 4.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [31.5, 0, 4.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [37.5, 0, 4.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [19.5, 0, 19.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [25.5, 0, 19.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [4.5, 0, 10.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [40.5, 0, 10.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "turntable",
+      "pos": [10.5, 0, 34.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "turntable",
+      "pos": [34.5, 0, 34.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "film_can",
+      "pos": [4.5, 0, 28.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "film_can",
+      "pos": [40.5, 0, 28.5],
+      "yaw": 180,
+      "collide": true
+    }
+  ],
+  "objectives": [
+    {
+      "type": "defend",
+      "text": "Broadcast the lost minute",
+      "time": 19,
+      "waves": [
+        "callers",
+        "static"
+      ],
+      "max_waves": 3,
+      "wave_every": 6,
+      "presence": true
+    },
+    {
+      "type": "reach",
+      "text": "Take the Sapphire of Sound"
+    }
+  ],
+  "waves": {
+    "callers": {
+      "count": 3,
+      "kinds": [
+        "snip",
+        "cutout",
+        "snip"
+      ],
+      "interval": 0.7
+    },
+    "static": {
+      "count": 3,
+      "kinds": [
+        "cutout",
+        "binder",
+        "longshot"
+      ],
+      "interval": 1
+    }
+  },
+  "radio": [
+    {
+      "on": "start",
+      "lines": [
+        [
+          "Specs",
+          "Press E at the booth. If the feed cuts, move closer."
+        ]
+      ]
+    },
+    {
+      "on": "hack_start",
+      "lines": [
+        [
+          "Red",
+          "You're on the air. First caller, please stop screaming."
+        ]
+      ]
+    },
+    {
+      "on": "stage:1",
+      "lines": [
+        [
+          "Big Bill",
+          "Got the promise on tape. Take the sapphire!"
+        ]
+      ]
+    }
+  ],
+  "signs": [
+    [
+      "ON AIR",
+      7,
+      1.45,
+      3.6,
+      0,
+      6.7
+    ],
+    [
+      "97.3 FM",
+      4.5,
+      3.57,
+      3.22,
+      0,
+      4.8
+    ],
+    [
+      "97.3 FM",
+      9.5,
+      3.57,
+      3.22,
+      0,
+      4.8
+    ]
+  ]
+}

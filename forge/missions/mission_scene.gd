@@ -61,11 +61,13 @@ func _spawn_player() -> void:
 	if not Registry.characters.has(runner):
 		runner = Registry.character_order[0]
 	player = ForgePlayer.new()
-	var brain: ActorBrain = LocalBrain.new()
+	var brain: ActorBrain
 	if Game.flag("autoplay"):
 		var bb := BotBrain.new()
 		bb.difficulty = 2
 		brain = bb
+	else:
+		brain = LocalBrain.new()
 	player.setup(runner, brain, true)
 	player.reflex_enabled = bool(Game.settings.reflex) and bool(data.meta.get("reflex", true)) and not Net.is_online()
 	player.position = start.pos + Vector3.UP * 0.1

@@ -22,6 +22,7 @@ var settings := {
 }
 
 var args := {}                   # --key=value after "--"
+var _quitting := false
 var speed := 1.0                 # debug slow-motion (F7 / F8)
 var params := {}                 # handed to the next scene by goto()
 var runner := ""                 # chosen playable character id
@@ -68,6 +69,8 @@ const INPUTS := {
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().auto_accept_quit = false
+	get_window().close_requested.connect(quit)
 	_setup_inputs()
 	_parse_args()
 	load_settings()
@@ -98,7 +101,29 @@ func _autoshot() -> void:
 		await get_tree().create_timer(1.0, true, false, true).timeout
 	screenshot(str(args.autoshot))
 	await get_tree().process_frame
-	get_tree().quit()
+	quit()
+
+
+## Stop the active scene's music, pooled effects and any independent UI players
+## before tearing down the audio server. The mixer runs in wall time even in a
+## --fixed-fps test, where a timer can finish before a single buffer is consumed.
+func quit(status := 0) -> void:
+	if _quitting:
+		return
+	_quitting = true
+	var tree := get_tree()
+	tree.paused = true
+	tree.root.set_disable_input(true)
+	for type in ["AudioStreamPlayer", "AudioStreamPlayer2D", "AudioStreamPlayer3D"]:
+		for player in tree.root.find_children("*", type, true, false):
+			player.stop()
+	# Let the mixer consume stop requests and the main loop reclaim the buffers.
+	# Bound the frame count too, since headless runs can advance very fast.
+	await tree.process_frame
+	OS.delay_msec(80)
+	await tree.process_frame
+	await tree.process_frame
+	tree.quit(status)
 
 
 # ------------------------------------------------------------------ input map

@@ -45,9 +45,10 @@ func _ready() -> void:
 		var node: Node3D
 		if kind == "characters":
 			var rig := Registry.rig_for("characters", n)
-			for r in ["chibi.rig.json", "realistic.rig.json"]:
-				if _is_style(n, r):
-					rig = dir + "/" + r
+			for table: Dictionary in [Registry.characters, Registry.enemies, Registry.npcs]:
+				for row: Dictionary in table.values():
+					if row.get("body", row.get("model", "")) == n and row.has("rig"):
+						rig = dir.path_join(row.rig)
 			var vc := VoxelCharacter.new()
 			vc.vox_path = "%s/%s.vox" % [dir, n]
 			vc.rig_path = rig
@@ -79,10 +80,3 @@ func _ready() -> void:
 	get_viewport().get_texture().get_image().save_png(out)
 	print("contact sheet: ", out)
 	get_tree().quit()
-
-
-func _is_style(n: String, rig: String) -> bool:
-	var f := FileAccess.open("res://game/defs/characters.gd", FileAccess.READ)
-	var _t := f.get_as_text() if f else ""
-	var chibi := ["pip", "juniper", "bram", "tink", "skitter"]
-	return (rig == "chibi.rig.json") == chibi.has(n)

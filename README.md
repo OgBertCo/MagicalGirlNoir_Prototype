@@ -1,4 +1,79 @@
-# BERT-FORGE
+# Magical Girl Noir
+
+![Magical Girl Noir and the three members of the Bellflower High press club](docs/images/noir_title.png)
+
+**Case 01 · The Missing Minutes** is a short single-player mystery built with Godot 4.7 and BERT-FORGE.
+Three gems have vanished from a locked display case. The school paper goes to print tomorrow.
+Rina, Sumi and Momo have a photo booth, three press passes and a sheet of adhesive mustaches.
+
+### Play the case
+
+On this Windows setup, double-click **[Play Magical Girl Noir.cmd](Play%20Magical%20Girl%20Noir.cmd)**.
+You can also open [project.godot](project.godot) in Godot 4.7 and press **F5**.
+Choose **Open the case** for the story. **Continue** resumes at the start of the next stage after
+your last completed one. **Case files** lets you replay individual stages without changing your save.
+Starting from the beginning replaces the checkpoint when you complete the first investigation.
+
+| Daylight · Third-person investigation | After dark · First-person action |
+|---|---|
+| ![Investigating Lark and Son](docs/images/noir_investigation.png) | ![Fighting the Negatives in Flash Alley](docs/images/noir_flash_alley.png) |
+| Walk up to the gold question marks. Interview a witness and examine two clues in any order. Compare the evidence in your field notebook. A wrong answer gives a hint and keeps all your notes. | Follow the gold objective marker. Watch the minimap for enemies. Use cover, a personal trick and slow motion. Defeating enemies restores a little health and slow motion. Retry any fight with full supplies. |
+
+| Input | Action |
+|---|---|
+| WASD, mouse, Shift | Move, look, run |
+| E, J | Interview, examine or operate a transmitter with E. Open or close the notebook with J. |
+| Left and right mouse buttons | Hold left to fire, right to aim. Aiming while sprinting or sliding slows time. |
+| 1, 2 | Use the current detective's trick or trigger Freeze Frame. |
+| R, F, mouse wheel | Reload early, punch, switch between weapon and fists. Empty magazines reload automatically. |
+| Ctrl, Space | Slide while sprinting, jump or perform a contextual kick |
+| Esc | Pause, inspect the current outfit, adjust sound, retry a stage, or close a dialog |
+
+### Hear the press club
+
+[Listen to all three detectives in 17 seconds](docs/audio/press-club.mp3). In the game, choose
+[**Sound**](docs/images/noir_sound.png) from the title or pause menu. Each detective has two jokes. Press **Red**, **Specs** or
+**Big Bill** again to hear the second one. Music, voices and effects each have their own slider. Moving a
+slider to zero mutes that channel. The mix is saved separately from the case checkpoint.
+
+The game includes 75 spoken lines for seven characters, 11 instrumental tracks, 44 effects and
+six location recordings. It plays offline. During a conversation, **Continue** skips any remaining
+speech on that page. Radio captions follow the recordings, including in slow motion. The
+[recording catalog](game/defs/recordings.json) lists the ElevenLabs models, cast, generation IDs,
+files, dialogue and track names.
+
+See [GAME_DESIGN.md](GAME_DESIGN.md) for the cast, all nine stages and the ending **with spoilers**.
+The [casebook](game/defs/casebook.gd) holds the script and deductions. Each map has a grid and
+sidecar under [game/levels](game/levels) with the prefix `noir_`. In the level editor, **F5** runs
+the edited version in its own game mode and **F5** again returns to the editor.
+
+### Run or test a stage
+
+Use the Godot 4.7 executable in place of `godot`. Run the import once on a fresh checkout.
+
+```sh
+godot --headless --path . --import
+godot --path .
+godot --path . -- --stage=2 --briefing
+godot --path . res://game/scenes/level_editor.tscn -- --level=res://game/levels/noir_club.txt
+godot --headless --path . res://game/tools/audio_test.tscn
+godot --headless --path . --fixed-fps 60 res://game/tools/case_test.tscn
+godot --headless --path . --fixed-fps 60 res://game/tools/case_test.tscn -- --live
+```
+
+Stage numbers run from 1 to 9, with 10 opening the newspaper ending. Omit `--briefing` for direct
+play. The campaign tests use a temporary checkpoint. The default run places actors at test positions
+and exercises each outcome, including death and retry. The `--live` run walks between clues and plays
+the fights with active enemies. To capture briefings, clues and results, run the default test without
+`--headless` and append `-- --proof`. The audio test runs in real time. Append
+`-- --record-mix` to save an eleven-second mixer check to `screenshots/mgn_mix.wav`.
+
+---
+
+## BERT-FORGE foundation and sample reference
+
+The original sample game remains available for development via `game/tools/sample_menu.tscn`.
+The following engine guide describes those sample systems. The main scene launches Magical Girl Noir.
 
 **A Godot 4 foundation for voxel action games: first-person boomer shooters, third-person action,
 and everything between.** Movement, gunplay, melee, abilities, enemy AI, hazards, missions,
@@ -59,7 +134,8 @@ hand, basic Godot and GDScript help.
    ```
    git clone https://github.com/OgBertCo/BertForge.git
    ```
-3. **Run it:** open the folder in Godot and press Play (F5), or from a terminal:
+3. **Run the sample** by opening `game/tools/sample_menu.tscn` in this project and pressing F6.
+   For the original BertForge checkout, run
    ```
    godot --path BertForge
    ```
@@ -124,7 +200,7 @@ automated check (see [Tests](#tests-and-the-test-harness)) or a manual launch.
 | **Arena multiplayer** | Free-for-all, team deathmatch and duel; bots with three skill levels; an ENet listen server with a lobby, scoreboard and respawns. | team rules in `gameplay_test`; online tested on one machine |
 | **Level editor** | 3D view of the real geometry and models, a categorised palette with 3D thumbnails, search, favourites, facing arrows and a compass for everything that faces a way, an inspector, objective / wave / radio editors, validation, undo / redo, one-click procedural generation, F5 playtest and back. | editor self-test |
 | **Voxel art** | MagicaVoxel `.vox` loading and writing, rigged characters split into parts from one model, two character rigs (realistic and big-head chibi), models painted from code, a model viewer and contact sheets. | manual (contact sheets) |
-| **Audio** | Every sound effect and four music styles synthesised in code, music zones, combat music, beat-synced lights. Drop in recordings to replace any sound. | `hazard_test` (music) |
+| **Audio** | Recorded sound banks, positional effects, speech, adaptive volume, music zones, beat-synced lights and sample synth presets. | `audio_test`, `hazard_test` |
 
 ---
 
@@ -343,7 +419,9 @@ user how to try it.
 | `check_scripts` | every script compiles |
 | `procgen_test` | 384 generated levels on 1 to 4 storeys validate, with every objective reachable |
 | `hazard_test` (25 checks) | oil, fire spread, burning, gas, shock, traps, elevators and enemies riding them, synth music, rockets, doors that never trap anyone, Bull Rush |
-| `gameplay_test` (50 checks) | movement and every parkour move, Reflex Time, hitscan, dual wield, headshots, reloads, shotgun, projectiles, melee combo, blocking, ragdolls, all 17 abilities, every enemy type finding and hurting a target, team rules |
+| `gameplay_test` | movement, parkour, Reflex Time, gunplay, melee, ragdolls, sample abilities, non-boss enemies and team rules |
+| `case_test` | investigation clues, interviews and hints, detective kits, objectives, the Cut, checkpoints, ending and editor playtests for all nine maps |
+| `audio_test` | recording imports, cast and dialogue coverage, soundtrack loops, mixer levels, speech timing, slow motion and mute |
 | `systems_test` (37 checks) | a cross-reference audit of every data table, quests, dialogue trees, life-sim rules, the shop, save / load, a mission with all 11 objective types completed in order, mission failure |
 | editor self-test | painting, storeys, ramps, props, undo / redo, save and reload round trip, elevator shafts, generation |
 
@@ -369,8 +447,8 @@ in long matches, the sample story beyond its first quest, and online play.
 - **Editor walk mode** playtests with enemies frozen.
 - **Procedural templates and arena modes** are tables inside the engine (`forge/`) rather than
   game data.
-- **All sound is synthesised.** Put recordings in `game/assets/sfx/<key>.ogg` to replace any
-  sound.
+- The sample game's effects use built-in synth recipes. The case loads its recordings from
+  `game/assets/sfx/noir/` and restores the sample sound bank on return to the editor.
 
 ---
 

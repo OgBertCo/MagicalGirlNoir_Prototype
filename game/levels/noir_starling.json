@@ -1,0 +1,199 @@
+{
+  "id": "noir_starling",
+  "name": "Admit Three",
+  "runner": "momo_day",
+  "camera": "tp",
+  "mode": "hub",
+  "themes": [
+    "marquee"
+  ],
+  "roof_default": false,
+  "auto_lights": true,
+  "auto_light_step": 3,
+  "rots": {
+    "0:7:2": 2,
+    "0:6:7": 2,
+    "0:9:7": 2
+  },
+  "opts": {
+    "0:3:2": {
+      "spot": "stub",
+      "prompt": "stub"
+    },
+    "0:7:2": {
+      "npc": "velvet"
+    },
+    "0:12:5": {
+      "spot": "bill",
+      "prompt": "bill"
+    },
+    "0:6:7": {
+      "npc": "rina_day"
+    },
+    "0:9:7": {
+      "npc": "sumi_day"
+    }
+  },
+  "props": [
+    {
+      "prop": "sakura",
+      "pos": [6, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "sakura",
+      "pos": [39, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "sakura",
+      "pos": [4.5, 0, 28.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "sakura",
+      "pos": [40.5, 0, 28.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "film_can",
+      "pos": [39.6, 0, 16.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "film_can",
+      "pos": [32.4, 0, 16.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "ticket_kiosk",
+      "pos": [13.5, 0, 7.8],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "cinema_seat",
+      "pos": [6.3, 0, 24.9],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "cinema_seat",
+      "pos": [9.3, 0, 24.9],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "cinema_seat",
+      "pos": [36.3, 0, 24.9],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "cinema_seat",
+      "pos": [39.3, 0, 24.9],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "streetlamp",
+      "pos": [16.5, 0, 16.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "streetlamp",
+      "pos": [28.5, 0, 16.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "rose_box",
+      "pos": [18, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "rose_box",
+      "pos": [27, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "rose_box",
+      "pos": [13.5, 0, 16.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "rose_box",
+      "pos": [31.5, 0, 16.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "playbill",
+      "pos": [10.5, 0, 16.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "projector",
+      "pos": [34.5, 0, 10.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "ticket_kiosk",
+      "pos": [10.5, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "playbill",
+      "pos": [37.5, 0, 16.5],
+      "yaw": 180,
+      "collide": true
+    }
+  ],
+  "signs": [
+    [
+      "THE   STARLING",
+      7,
+      0.62,
+      4.85,
+      0,
+      14
+    ],
+    [
+      "TICKETS",
+      4.5,
+      4.58,
+      3.22,
+      0,
+      5
+    ],
+    [
+      "TONIGHT",
+      9.5,
+      4.58,
+      3.22,
+      0,
+      5
+    ],
+    [
+      "MIDNIGHT  PREVIEW",
+      7,
+      0.62,
+      2.78,
+      0,
+      9
+    ]
+  ]
+}

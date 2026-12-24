@@ -3,6 +3,7 @@ extends RefCounted
 ## core character (see LevelData.CORE). Pick variants per cell in the sidecar "opts".
 
 const ENEMY_FOR := {
+	"4": "cutout", "5": "snip", "6": "longshot", "/": "binder", "|": "the_cut",
 	"e": "trooper", "g": "gunner", "m": "marksman", "u": "brute",
 	"k": "skitter", "w": "warden", "t": "sentry", "i": "mortar",
 }

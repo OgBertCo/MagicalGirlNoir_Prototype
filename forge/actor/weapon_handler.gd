@@ -485,6 +485,8 @@ func _shoot(h: String, key: String, d: Dictionary) -> void:
 				from = origin + dir * 0.3
 			var pr := Projectile.spawn(player, from, (target - from).normalized(), d.get("projectile", {}), player, float(d.get("damage", 20.0)))
 			pr.weapon = key
+			if pr.homing > 0.0:
+				pr.homing_target = _lock_target(space, origin, dir, float(d.get("range", 200.0)))
 		else:
 			_hitscan(space, origin, dir, d, key, muzzle, tracer_col, pellets, tp)
 	Sfx.play_at(d.get("sound", "pistol"), muzzle, 0.0 if player.is_local else -2.0, 90.0)
@@ -501,6 +503,22 @@ func _shoot(h: String, key: String, d: Dictionary) -> void:
 		if player.level:
 			player.level.alert_near(muzzle, float(d.get("noise", 40.0)), player)
 	ammo_changed.emit()
+
+
+## Pick the live, visible opponent nearest the projectile's firing axis.
+func _lock_target(space: PhysicsDirectSpaceState3D, origin: Vector3, dir: Vector3, reach: float) -> Node3D:
+	var best: Node3D
+	var alignment := cos(deg_to_rad(14.0))
+	for other: Node3D in get_tree().get_nodes_in_group("combatant"):
+		if not Combat.hostile(player, other) or not other.is_alive():
+			continue
+		var point: Vector3 = other.aim_point()
+		var offset := point - origin
+		var score := dir.dot(offset.normalized())
+		if score > alignment and offset.length_squared() <= reach * reach and Combat.line_clear(space, origin, point, [player, other]):
+			best = other
+			alignment = score
+	return best
 
 
 func _hitscan(space: PhysicsDirectSpaceState3D, origin: Vector3, dir: Vector3, d: Dictionary, key: String,

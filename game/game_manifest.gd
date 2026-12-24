@@ -2,8 +2,8 @@ extends RefCounted
 ## The game's manifest: where the engine (forge/) finds this game's data tables and scenes.
 ## A new game on BERT-FORGE replaces game/ and points this file at its own tables.
 
-const TITLE := "BERT-FORGE Sandbox"
-const SUBTITLE := "Test Facility 7  ·  engine template"
+const TITLE := "Magical Girl Noir"
+const SUBTITLE := "The Missing Minutes"
 
 const DEFS := {
 	"weapons": "res://game/defs/weapons.gd",

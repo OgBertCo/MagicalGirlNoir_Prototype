@@ -76,6 +76,9 @@ const RECIPES := {
 const GAIN := {"footstep": -8.0, "ui_hover": -6.0, "talk": -8.0}
 const VARY := {"reload_out": 0.02, "reload_in": 0.02, "pump": 0.02, "ui_click": 0.0, "objective": 0.0}
 
+## Optional per-scene redirects to alternate keys, including subfolders of SFX_DIR.
+## The resolved key owns its cache entry, so changing banks also works mid-session.
+var sound_overrides := {}
 var _cache := {}
 var _pool2d: Array[AudioStreamPlayer] = []
 var _pool3d: Array[AudioStreamPlayer3D] = []
@@ -137,6 +140,16 @@ func _setup_buses() -> void:
 
 
 # ------------------------------------------------------------------ public API
+
+## Pooled players outlive the level they are attached to. Release spatial sounds
+## and tails from the old world while allowing a menu press to finish.
+func stop_world() -> void:
+	for p in _pool3d:
+		p.stop()
+	for p in _pool2d:
+		if p.bus == &"World":
+			p.stop()
+
 
 func play(key: String, db := 0.0, jitter := -1.0, bus := "World") -> void:
 	var s := stream(key)
@@ -265,6 +278,7 @@ func stop_music(fade := 1.0) -> void:
 
 ## The AudioStream for a key: a recorded clip if present, else the synthesized recipe.
 func stream(key: String) -> AudioStream:
+	key = sound_overrides.get(key, key)
 	if _cache.has(key):
 		return _cache[key]
 	var s: AudioStream = null

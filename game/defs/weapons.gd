@@ -13,6 +13,19 @@ const FIST_COMBO := [
 ]
 
 const WEAPONS := {
+	"hot_lead": {"name": "Hot Lead", "slot": 1, "type": "hitscan", "ammo": "bullets", "model": "hot_lead",
+		"mag": 18, "damage": 31.0, "rate": 0.145, "auto": true, "spread": 1.45, "ads_spread": 0.12, "reload": 1.08,
+		"range": 95.0, "kick": 0.04, "pierce": 2, "sound": "noir/hot_lead", "no_pair": true, "tracer": "#ff4557",
+		"model_origin": Vector3(9, 6, 10), "hip_r": Vector3(0.19, -0.23, -0.42), "ads_r": Vector3(0, -0.15, -0.35)},
+	"flashbulb": {"name": "Flashbulb", "slot": 2, "type": "hitscan", "ammo": "shells", "model": "flashbulb",
+		"mag": 8, "damage": 16.0, "pellets": 10, "rate": 0.54, "auto": true, "spread": 5.5, "ads_spread": 2.1,
+		"reload": 1.35, "range": 65.0, "kick": 0.075, "sound": "noir/flashbulb", "no_pair": true, "tracer": "#beffff",
+		"model_origin": Vector3(12, 6, 10), "hip_r": Vector3(0.235, -0.27, -0.47), "ads_r": Vector3(0, -0.20, -0.39)},
+	"petty_cash": {"name": "Petty Cash", "slot": 3, "type": "projectile", "ammo": "cells", "model": "petty_cash",
+		"mag": 24, "damage": 32.0, "rate": 0.125, "auto": true, "spread": 1.8, "ads_spread": 0.45, "reload": 1.2,
+		"range": 90.0, "kick": 0.035, "sound": "noir/petty_cash", "no_pair": true, "flash": "#ffcf42",
+		"model_origin": Vector3(10, 6, 10), "hip_r": Vector3(0.205, -0.25, -0.45), "ads_r": Vector3(0, -0.19, -0.38),
+		"projectile": {"speed": 52.0, "homing": 3.8, "color": "#ffce31", "size": 0.13, "kind": "energy", "life": 2.5}},
 	"fists": {"name": "Fists", "slot": 0, "type": "melee", "ammo": "", "combo": FIST_COMBO,
 		"block": true, "block_mult": 0.5, "hit_sound": "punch", "organic": 1.0, "synthetic": 0.8},
 
@@ -105,6 +118,10 @@ const WEAPONS := {
 
 ## Enemy-only guns (same schema; enemies use damage from their own row).
 const ENEMY_WEAPONS := {
+	"inkjet": {"name": "Inkjet", "type": "hitscan", "rate": 0.17, "range": 65.0, "sound": "noir/inkjet", "model": "hot_lead",
+		"model_origin": Vector3(9, 6, 10), "tracer": "#ff4b53"},
+	"blot": {"name": "Blot", "type": "projectile", "rate": 0.23, "range": 54.0, "sound": "noir/blot", "model": "flashbulb",
+		"model_origin": Vector3(12, 6, 10), "projectile": {"speed": 19.0, "color": "#ff3d55", "size": 0.22, "life": 4.0, "kind": "energy"}},
 	"enemy_pistol": {"name": "Pistol", "type": "hitscan", "rate": 0.25, "range": 50.0, "sound": "pistol", "model": "pistol", "tracer": "#ff9a6a"},
 	"enemy_smg": {"name": "SMG", "type": "hitscan", "rate": 0.09, "range": 40.0, "sound": "smg", "model": "smg", "tracer": "#ff9a6a"},
 	"enemy_rifle": {"name": "Rifle", "type": "hitscan", "rate": 0.13, "range": 70.0, "sound": "rifle", "model": "rifle", "tracer": "#ff8a5a"},
@@ -119,4 +136,4 @@ const ENEMY_WEAPONS := {
 }
 
 ## Wheel order (mouse wheel cycles in this order).
-const ORDER := ["fists", "blade", "hammer", "pistol", "smg", "shotgun", "rifle", "rail", "arc_staff", "plasma", "crossbow", "grenade_launcher", "rocket"]
+const ORDER := ["fists", "hot_lead", "flashbulb", "petty_cash", "blade", "hammer", "pistol", "smg", "shotgun", "rifle", "rail", "arc_staff", "plasma", "crossbow", "grenade_launcher", "rocket"]

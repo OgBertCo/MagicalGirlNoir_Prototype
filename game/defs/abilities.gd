@@ -5,6 +5,14 @@ extends RefCounted
 const ICON_DIR := "res://game/assets/ui/abilities/"
 
 const ABILITIES := {
+	"stop_press": {"name": "Stop Press", "glyph": ">>", "color": "#ff4859", "cooldown": 3.0, "charges": 2,
+		"script": "res://game/abilities/dash.gd"},
+	"overexpose": {"name": "Overexpose", "glyph": "FL", "color": "#4ae2de", "cooldown": 6.0,
+		"script": "res://game/abilities/overexpose.gd"},
+	"rain_check": {"name": "Rain Check", "glyph": "RC", "color": "#ffc043", "cooldown": 5.0, "active": 6.0,
+		"script": "res://game/abilities/barrier.gd"},
+	"freeze_frame": {"name": "Freeze Frame", "glyph": "II", "color": "#edb244", "cooldown": 5.0, "active": 3.0,
+		"script": "res://game/abilities/freeze_frame.gd"},
 	# Nova (Vanguard)
 	"frag_grenade": {"name": "Frag Grenade", "glyph": "FG", "color": "#ff9a3d", "cooldown": 10.0,
 		"script": "res://game/abilities/frag_grenade.gd"},

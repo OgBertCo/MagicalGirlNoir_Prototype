@@ -54,6 +54,9 @@ static func _setup_stage(vp: Node) -> void:
 
 
 func request(entry: Dictionary, cb: Callable) -> void:
+	# The headless renderer cannot read pixels back from a SubViewport.
+	if DisplayServer.get_name() == "headless":
+		return
 	if thumbs.has(entry.id):
 		cb.call(thumbs[entry.id])
 		return

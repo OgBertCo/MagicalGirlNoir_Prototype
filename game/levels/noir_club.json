@@ -1,0 +1,211 @@
+{
+  "id": "noir_club",
+  "name": "Dead Air Club",
+  "runner": "sumi_day",
+  "camera": "tp",
+  "mode": "hub",
+  "themes": [
+    "campus"
+  ],
+  "roof_default": false,
+  "auto_lights": true,
+  "auto_light_step": 3,
+  "rots": {
+    "0:9:2": 2,
+    "0:3:7": 2,
+    "0:8:7": 2
+  },
+  "opts": {
+    "0:3:2": {
+      "spot": "log",
+      "prompt": "log"
+    },
+    "0:9:2": {
+      "npc": "pipette"
+    },
+    "0:3:7": {
+      "npc": "momo_day"
+    },
+    "0:8:7": {
+      "npc": "rina_day"
+    },
+    "0:10:7": {
+      "spot": "record",
+      "prompt": "record"
+    }
+  },
+  "props": [
+    {
+      "prop": "speaker",
+      "pos": [22.5, 0, 5.4],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [34.5, 0, 5.4],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "turntable",
+      "pos": [25.5, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "vinyl_rack",
+      "pos": [31.5, 0, 4.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "vinyl_rack",
+      "pos": [22.5, 0, 10.5],
+      "yaw": 270,
+      "collide": true
+    },
+    {
+      "prop": "vinyl_rack",
+      "pos": [34.5, 0, 13.5],
+      "yaw": 90,
+      "collide": true
+    },
+    {
+      "prop": "rose_box",
+      "pos": [13.5, 0, 4.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [5.7, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [5.7, 0, 12],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [10.5, 0, 12],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [15.3, 0, 12],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [15.3, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [5.7, 0, 21],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [5.7, 0, 25.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [5.7, 0, 30],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [28.5, 0, 22.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "speaker",
+      "pos": [34.5, 0, 22.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [28.5, 0, 30],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [33, 0, 30],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "rose_box",
+      "pos": [18, 0, 19.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "rose_box",
+      "pos": [21, 0, 19.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "school_desk",
+      "pos": [10.5, 0, 7.5],
+      "yaw": 180,
+      "collide": true
+    },
+    {
+      "prop": "turntable",
+      "pos": [31.5, 0, 22.5],
+      "yaw": 180,
+      "collide": true
+    }
+  ],
+  "signs": [
+    [
+      "CLASS  /  2-B",
+      3.5,
+      5.62,
+      3.55,
+      0,
+      5.5
+    ],
+    [
+      "RADIO CLUB",
+      8.5,
+      5.62,
+      3.55,
+      0,
+      5.5
+    ],
+    [
+      "BELLFLOWER HIGH",
+      6,
+      5.6,
+      2,
+      0,
+      6.4
+    ],
+    [
+      "ON AIR",
+      9,
+      0.64,
+      3.42,
+      0,
+      5
+    ]
+  ]
+}

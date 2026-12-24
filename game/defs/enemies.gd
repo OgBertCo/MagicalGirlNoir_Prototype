@@ -1,8 +1,23 @@
 extends RefCounted
-## Enemy kinds (BERT-FORGE §7.1). One faction (facility security synthetics) built from the six
-## reference roles plus a boss and a turret. "group" sorts them in the editor palette.
+## Enemy kinds (BERT-FORGE §7.1). The Cut's Negatives and the sample facility's
+## security detail. "group" sorts them in the editor palette.
 
 const KINDS := {
+	"cutout": {"name": "Cutout", "group": "Negatives", "model": "cutout", "rig": "chibi.rig.json",
+		"hp": 50.0, "speed": 4.3, "weapon": "inkjet", "damage": 5.5, "cooldown": 1.4, "burst": 3,
+		"accuracy": 0.56, "range": 25.0, "material": "synthetic"},
+	"snip": {"name": "Snip", "group": "Negatives", "model": "snip", "rig": "chibi.rig.json",
+		"hp": 40.0, "speed": 6.6, "weapon": "enemy_claws", "damage": 9.0, "cooldown": 0.93,
+		"melee": true, "windup": 0.35, "range": 2.1, "material": "synthetic"},
+	"longshot": {"name": "Long Shot", "group": "Negatives", "model": "longshot", "rig": "chibi.rig.json",
+		"hp": 55.0, "speed": 3.3, "weapon": "inkjet", "damage": 13.0, "cooldown": 1.65, "burst": 1,
+		"marksman": true, "telegraph": 0.85, "accuracy": 1.0, "range": 45.0, "material": "synthetic"},
+	"binder": {"name": "Ring Binder", "group": "Negatives", "model": "binder", "rig": "chibi.rig.json",
+		"hp": 145.0, "speed": 3.0, "weapon": "blot", "damage": 8.0, "cooldown": 1.4, "burst": 3,
+		"accuracy": 0.76, "range": 23.0, "material": "synthetic", "scale": 1.19, "height": 2.15, "radius": 0.49},
+	"the_cut": {"name": "THE CUT", "group": "Negatives", "model": "the_cut", "rig": "chibi.rig.json",
+		"hp": 1250.0, "speed": 3.6, "weapon": "blot", "damage": 9.0, "cooldown": 1.4, "burst": 5,
+		"accuracy": 0.86, "range": 38.0, "material": "synthetic", "boss": true, "tag": "cut", "scale": 1.69, "height": 3.15, "radius": 0.64},
 	"trooper": {"name": "Security Trooper", "group": "Security", "model": "trooper", "rig": "realistic.rig.json",
 		"hp": 40.0, "speed": 4.4, "weapon": "enemy_rifle", "damage": 7.0, "cooldown": 1.0, "burst": 3,
 		"accuracy": 0.5, "range": 26.0, "material": "synthetic", "patrol": true,
@@ -32,4 +47,4 @@ const KINDS := {
 		"accuracy": 0.6, "range": 40.0, "material": "synthetic", "drop_chance": 0.0},
 }
 
-const GROUPS := ["Security", "Heavy", "Machines", "Bosses"]
+const GROUPS := ["Negatives", "Security", "Heavy", "Machines", "Bosses"]

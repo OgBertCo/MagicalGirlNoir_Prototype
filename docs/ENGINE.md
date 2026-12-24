@@ -200,7 +200,9 @@ online matches, per level (`"reflex": false`), per game (`MOVEMENT.reflex`) or i
 Optional: `pierce`, `beam`, `spiral`, `no_pair`, `pair_name`, `ads_fov`, `bloom`, `tracer`,
 `flash`, `noise`, `silent`, `stun`, `kind` ("energy"). Projectile weapons add
 `"projectile": {speed, gravity, radius, blast, bounces, fuse, homing, drag, pierce, color, size,
-life, kind, shootable}`. Melee weapons add `combo` (steps with `damage, reach, windup, active,
+life, kind, shootable}`. A positive `homing` value makes the weapon acquire the visible live hostile
+closest to the firing direction within 14 degrees and weapon range.
+Melee weapons add `combo` (steps with `damage, reach, windup, active,
 recover, launch, lift, stun, anim`), `charge {time, mult}`, `block`, `block_mult`, `organic`,
 `synthetic`, `cleave`, `heavy`, `mark`. `MAX_RESERVE` caps ammo; `ORDER` is the wheel order;
 `ENEMY_WEAPONS` holds enemy-only guns.
@@ -483,12 +485,16 @@ crosshair with hit markers, damage arcs, interact prompt, objectives and timer, 
 subtitles, story lead line, hub clock / money / needs, minimap, end screen. Colours in `UiKit`.
 
 ### 13.2 Audio and music
-`Sfx.play(key)`, `Sfx.play_at(key, pos)`: every key has a synthesized recipe; a file at
-`game/assets/sfx/<key>.ogg|wav` replaces it. Buses World / Voice / Music / UI; `Sfx.muffle()`.
-Music: `Sfx.play_music(path | "synth:ambient" | "synth:chill" | "synth:tension" |
-"synth:combat")` crossfades; `Sfx.beat_phase()` drives beat-synced lights. Per level, the
-`MusicDirector` plays `music`, switches inside `music_zones` and on `;` cells with `music`, and
-plays `combat_music` while enemies hunt the player.
+`Sfx.play(key)` and `Sfx.play_at(key, pos)` look for an Ogg Vorbis, WAV or MP3 recording in
+`game/assets/sfx/`, then try a built-in recipe. Keys may include a subfolder.
+`Sfx.sound_overrides` maps event keys to recording keys before cache lookup, allowing a scene to
+swap banks and restore them later. `Sfx.stop_world()` stops pooled effects as a level closes and
+lets UI audio finish. The mixer buses are World, Voice, Music and UI. `Sfx.muffle()` filters World.
+
+`Sfx.play_music(path)` crossfades recordings and also accepts the sample styles `synth:ambient`,
+`synth:chill`, `synth:tension` and `synth:combat`. `Sfx.beat_phase()` drives beat-synced lights.
+The level's `MusicDirector` plays `music`, switches inside `music_zones` and on `;` cells with
+`music`, and plays `combat_music` while enemies hunt the player.
 
 ### 13.3 Developer keys
 F3 fps, F7 / F8 debug speed, F12 screenshot, Esc pause, F5 editor ↔ playtest.

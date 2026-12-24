@@ -1,11 +1,26 @@
 extends RefCounted
-## Decor props (models: game/tools/gen_assets.gd, 0.05 m per voxel unless "size" says otherwise).
+## Models from game/tools/noir_props.gd and game/tools/gen_assets.gd use 0.05 m per voxel by default.
 ## "group" files them into folders in the editor palette (GROUPS sets the folder order).
 ## Keys: name, group, model, size, collide, solid, cover, hp, metal, color, light, interact.
 
-const GROUPS := ["Furniture", "Lab & Tech", "Industrial", "Life-sim", "Lights", "Nature", "Other"]
+const GROUPS := ["Bellflower", "Furniture", "Lab & Tech", "Industrial", "Life-sim", "Lights", "Nature", "Other"]
 
 const PROPS := {
+	"showcase": {"name": "showcase", "group": "Bellflower"},
+	"photo_booth": {"name": "photo booth", "group": "Bellflower"},
+	"sakura": {"name": "sakura", "group": "Bellflower"},
+	"streetlamp": {"name": "streetlamp", "group": "Bellflower", "light": {"color": "#fffadd", "energy": 3, "range": 7, "y": 3.2}},
+	"vinyl_rack": {"name": "vinyl rack", "group": "Bellflower"},
+	"turntable": {"name": "turntable", "group": "Bellflower"},
+	"school_desk": {"name": "school desk", "group": "Bellflower"},
+	"playbill": {"name": "playbill", "group": "Bellflower"},
+	"ticket_kiosk": {"name": "ticket kiosk", "group": "Bellflower"},
+	"film_can": {"name": "film can", "group": "Bellflower"},
+	"cinema_seat": {"name": "cinema seat", "group": "Bellflower"},
+	"projector": {"name": "projector", "group": "Bellflower"},
+	"rose_box": {"name": "rose box", "group": "Bellflower"},
+	"speaker": {"name": "speaker", "group": "Bellflower"},
+	"arrow_sign": {"name": "Arrow sign", "group": "Bellflower"},
 	# Furniture
 	"desk": {"name": "Desk", "group": "Furniture", "hp": 60.0, "color": "#8a7a68", "cover": true},
 	"chair": {"name": "Office chair", "group": "Furniture", "hp": 20.0, "color": "#3a3f4c"},
