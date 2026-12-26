@@ -9,8 +9,8 @@ var grid := AStarGrid2D.new()
 const STEP := 0.6
 
 
-## The AI's coarse graph deliberately ignores furniture. This controller uses a
-## finer grid so it can skirt actual prop colliders on the way to a clue or exit.
+## The test driver plans its own routes to clues and exits on a fine grid,
+## using the same prop colliders as the playable level.
 func map_floor(s: Node) -> void:
 	var level: GridLevel = s.level
 	grid.region = Rect2i(0, 0, level.data.width*5, level.data.height*5)

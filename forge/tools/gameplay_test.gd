@@ -47,6 +47,7 @@ func _ready() -> void:
 		await _abilities()
 	if only == "" or only == "enemies":
 		await _enemies()
+		await _furniture_navigation()
 	_rules()
 	for r in results:
 		print(("PASS  " if r[1] else "FAIL  ") + str(r[0]))
@@ -474,6 +475,64 @@ func _abilities() -> void:
 
 
 # ================================================================== enemies (§7)
+
+class WallWalker extends Enemy:
+	func _idle(delta: float) -> void:
+		velocity.x = move_toward(velocity.x, 4.0, 20.0 * delta)
+
+
+func _furniture_navigation() -> void:
+	var d := LevelData.blank(9, 5, 1)
+	for x in range(1, 8):
+		d.set_ch(x, 2, 0, ",")
+	await _use_level(d)
+	var start := LevelData.cell_center(2, 2, 0)
+	var finish := LevelData.cell_center(6, 2, 0)
+	var prop := Prop.new()
+	prop.prop_id = "test_cabinet"
+	prop.def = {"box": [0.55, 1.3, 0.55], "hp": 10.0}
+	prop.position = LevelData.cell_center(4, 2, 0)
+	prop.rotation_degrees.y = 20.0
+	level.entities.add_child(prop)
+	level.build_graph()
+	var route := level.find_path(start, finish)
+	var detours := false
+	for point in route:
+		detours = detours or absf(point.z - start.z) > 0.6
+	check("navigation goes around furniture within a one-cell aisle", detours)
+
+	var walker := Enemy.create("trooper")
+	walker.position = start + Vector3.UP * 0.05
+	level.entities.add_child(walker)
+	walker.state = "return"
+	walker.post = finish
+	walker._set_path(finish)
+	for frame in 850:
+		await get_tree().physics_frame
+		if walker.global_position.distance_to(finish) < 1.55:
+			break
+	check("enemy walks past the cabinet and reaches its post", walker.global_position.distance_to(finish) < 1.55)
+	walker.queue_free()
+	prop.take_damage({"amount": 20.0, "kind": "fire"})
+	await frames(4)
+	route = level.find_path(start, finish)
+	var straight := not route.is_empty()
+	for point in route:
+		straight = straight and is_equal_approx(point.z, start.z)
+	check("breaking furniture restores the direct route", straight)
+
+	var stalled := WallWalker.new()
+	stalled.position = Vector3(24.0 - 0.385, 0.05, start.z)
+	level.entities.add_child(stalled)
+	var jumped := false
+	for frame in 160:
+		await get_tree().physics_frame
+		if stalled.global_position.y > 0.15:
+			jumped = true
+			break
+	check("a wall collision that cancels horizontal velocity still triggers recovery", jumped)
+	stalled.queue_free()
+
 
 ## Each enemy type in its own walled lane with a target: it must find the target and hurt it.
 func _enemies() -> void:

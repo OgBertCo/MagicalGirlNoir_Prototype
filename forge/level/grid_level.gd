@@ -10,6 +10,8 @@ signal cell_changed(cell: Vector3i)
 
 const C := LevelData.CELL
 const H := LevelData.STOREY
+const PROP_CLEARANCE := 0.52
+const PROP_WAYPOINT_STEP := C * 0.3
 
 var data: LevelData
 var markers := {}              # char -> Array of {cell, pos, rot, opts}
@@ -23,6 +25,7 @@ var entities: Node3D
 var env: WorldEnvironment
 var sun: DirectionalLight3D
 var _broken := {}
+var _prop_obstacles: Array[Dictionary] = []
 ## Optional hook: enemies path through and ride elevators. Off unless the level sidecar sets
 ## "ai_elevators": true or the project setting bert_forge/ai_elevators is true.
 var ai_elevators := false
@@ -291,7 +294,7 @@ func _hanging_light(info: Dictionary) -> Node3D:
 	return root
 
 
-## Free-placed decor and lights from the sidecar (§10.4). Free decor never blocks the path graph.
+## Free-placed props and lights from the sidecar (§10.4).
 func _spawn_props() -> void:
 	for p: Dictionary in data.meta.get("props", []):
 		var pos: Array = p.get("pos", [0, 0, 0])
@@ -407,6 +410,112 @@ func build_graph() -> void:
 	if ai_elevators:
 		_link_elevators()
 	_build_rooms()
+	_route_around_props()
+
+
+## Keep the tile graph for walls, portals and hearing. Add paths within flat
+## cells occupied by furniture, where a whole blocked tile would erase aisles.
+func _route_around_props() -> void:
+	_prop_obstacles.clear()
+	for child in entities.get_children():
+		var prop := child as Prop
+		if not prop or prop.is_queued_for_deletion():
+			continue
+		var collider := prop.collision_box()
+		if not collider or collider.disabled:
+			continue
+		var size := (collider.shape as BoxShape3D).size
+		# Test feet positions against the box with room for an actor's body.
+		var margin := Vector3(PROP_CLEARANCE, 0.0, PROP_CLEARANCE)
+		var box := AABB(-size * 0.5 - margin - Vector3.UP * 1.8, size + 2.0 * margin + Vector3.UP * 1.8)
+		_prop_obstacles.append({
+			"box": box, "inverse": collider.global_transform.affine_inverse(),
+			"bounds": collider.global_transform * box
+		})
+		if prop.hp > 0.0 and not prop.tree_exited.is_connected(_prop_removed):
+			prop.tree_exited.connect(_prop_removed)
+	if _prop_obstacles.is_empty():
+		return
+	var base_ids := astar.get_point_ids()
+	var blocked := {}
+	var waypoints := {}
+	var first_extra_id := data.width * data.height * data.floors()
+	var next_id := first_extra_id
+	for id in base_ids:
+		var center := astar.get_point_position(id)
+		if not prop_segment_clear(center, center):
+			blocked[id] = true
+		var tile := AABB(center - Vector3(C * 0.5, 0.01, C * 0.5), Vector3(C, 0.02, C))
+		if _is_portal(id) or ch_at(center) == "E" or not _prop_near_tile(tile):
+			continue
+		var points: Array[int] = []
+		if not blocked.has(id):
+			points.append(id)
+		for x in range(-1, 2):
+			for z in range(-1, 2):
+				if x == 0 and z == 0:
+					continue
+				var pos := center + Vector3(x, 0, z) * PROP_WAYPOINT_STEP
+				if not prop_segment_clear(pos, pos):
+					continue
+				astar.add_point(next_id, pos)
+				room_of[next_id] = room_of.get(id, -1)
+				for other in points:
+					if prop_segment_clear(pos, astar.get_point_position(other)):
+						astar.connect_points(next_id, other)
+				points.append(next_id)
+				next_id += 1
+		waypoints[id] = points
+	# Only extend existing cardinal links. Diagonal links between off-centre
+	# points could pass through walls at tile corners.
+	for id in base_ids:
+		var center := astar.get_point_position(id)
+		for other in astar.get_point_connections(id):
+			if other <= id or other >= first_extra_id:
+				continue
+			var end := astar.get_point_position(other)
+			if not prop_segment_clear(center, end):
+				astar.disconnect_points(id, other)
+			var gap := (end - center).abs()
+			if gap.y > 0.01 or not is_equal_approx(gap.x + gap.z, C):
+				continue
+			if not waypoints.has(id) and not waypoints.has(other):
+				continue
+			var starts: Array = waypoints.get(id, [id])
+			var ends: Array = waypoints.get(other, [other])
+			for a: int in starts:
+				for b: int in ends:
+					if (a != id or b != other) and prop_segment_clear(astar.get_point_position(a), astar.get_point_position(b)):
+						astar.connect_points(a, b)
+	for id: int in blocked:
+		astar.remove_point(id)
+
+
+func _prop_near_tile(tile: AABB) -> bool:
+	for obstacle in _prop_obstacles:
+		var bounds: AABB = obstacle.bounds
+		if bounds.intersects(tile):
+			return true
+	return false
+
+
+func prop_segment_clear(from: Vector3, to: Vector3) -> bool:
+	for obstacle in _prop_obstacles:
+		var bounds: AABB = obstacle.bounds
+		if not bounds.has_point(from) and not bounds.has_point(to) and (from == to or bounds.intersects_segment(from, to) == null):
+			continue
+		var inverse: Transform3D = obstacle.inverse
+		var box: AABB = obstacle.box
+		var a := inverse * from
+		var b := inverse * to
+		if box.has_point(a) or box.has_point(b) or (a != b and box.intersects_segment(a, b) != null):
+			return false
+	return true
+
+
+func _prop_removed() -> void:
+	if is_inside_tree() and entities.is_inside_tree() and not entities.is_queued_for_deletion():
+		build_graph.call_deferred()
 
 
 func set_cell_blocked(cell: Vector3i, blocked: bool) -> void:
@@ -430,7 +539,7 @@ func find_path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	if path.size() > 1:
 		var ab := Vector2(path[1].x - path[0].x, path[1].z - path[0].z)
 		var ap := Vector2(from.x - path[0].x, from.z - path[0].z)
-		if ab.dot(ap) > 0.0 and absf(from.y - path[0].y) < 1.5:
+		if ab.dot(ap) > 0.0 and absf(from.y - path[0].y) < 1.5 and prop_segment_clear(from, path[1]):
 			path.remove_at(0)
 	return path
 

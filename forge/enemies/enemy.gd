@@ -57,7 +57,6 @@ var _laser_t := 0.0
 var _laser: MeshInstance3D
 var _melee_t := 0.0
 var _stuck_t := 0.0
-var _last_pos := Vector3.ZERO
 var _sight_t := 0.0
 var _strafe := 1.0
 var _strafe_t := 0.0
@@ -170,12 +169,14 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	if frozen:
+		_stuck_t = 0.0
 		velocity.x = 0
 		velocity.z = 0
 		move_and_slide()
 		return
 	_timers(delta)
 	if _stun > 0.0:
+		_stuck_t = 0.0
 		velocity.x = move_toward(velocity.x, 0, 12.0 * delta)
 		velocity.z = move_toward(velocity.z, 0, 12.0 * delta)
 		move_and_slide()
@@ -183,7 +184,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if _panic_t > 0.0:
 		_panic(delta)
-		move_and_slide()
+		_move_with_recovery(delta)
 		_animate(delta)
 		return
 	_perceive(delta)
@@ -199,9 +200,15 @@ func _physics_process(delta: float) -> void:
 	if bool(def.get("turret", false)):
 		velocity.x = 0
 		velocity.z = 0
-	move_and_slide()
-	_unstick(delta)
+	_move_with_recovery(delta)
 	_animate(delta)
+
+
+func _move_with_recovery(delta: float) -> void:
+	# A wall can zero horizontal velocity in move_and_slide().
+	var wanted_speed := Vector2(velocity.x, velocity.z).length()
+	move_and_slide()
+	_unstick(delta, wanted_speed)
 
 
 func _timers(delta: float) -> void:
@@ -432,7 +439,7 @@ func _melee_behaviour(delta: float, speed: float) -> void:
 		Sfx.play_at("swing", eye(), -4.0)
 		return
 	_face(tp, delta, 10.0)
-	if Combat.line_clear(get_world_3d().direct_space_state, eye(), tp + Vector3.UP, [self, target]):
+	if (not level or level.prop_segment_clear(global_position, tp)) and Combat.line_clear(get_world_3d().direct_space_state, eye(), tp + Vector3.UP, [self, target]):
 		var dir: Vector3 = (tp - global_position)
 		dir.y = 0
 		dir = dir.normalized()
@@ -542,8 +549,10 @@ func _set_path(to: Vector3) -> void:
 		_path = PackedVector3Array([to])
 	else:
 		_path = level.find_path(global_position, to)
-		if _path.size() > 0:
-			_path[_path.size() - 1] = to if level.astar.get_point_count() > 0 and to.distance_to(_path[_path.size() - 1]) < 2.5 else _path[_path.size() - 1]
+		if not _path.is_empty() and to.distance_to(_path[-1]) < 2.5:
+			var previous := _path[-2] if _path.size() > 1 else global_position
+			if level.prop_segment_clear(previous, to):
+				_path[-1] = to
 	_path_i = 0
 
 
@@ -563,6 +572,9 @@ func _follow_path(speed: float, delta: float) -> void:
 				_ride_elevator(el, a, b, speed, delta)
 				return
 	while _path_i < _path.size() and Vector2(_path[_path_i].x - global_position.x, _path[_path_i].z - global_position.z).length() < 0.7:
+		# Close waypoints can mark a turn around a cabinet. Don't cut that corner.
+		if level and _path_i + 1 < _path.size() and not level.prop_segment_clear(global_position, _path[_path_i + 1]):
+			break
 		_path_i += 1
 	if _path_i >= _path.size():
 		velocity.x = move_toward(velocity.x, 0, 20.0 * delta)
@@ -596,15 +608,17 @@ static func move_toward_angle(a: float, b: float, step: float) -> float:
 	return a + clampf(d, -step, step)
 
 
-func _unstick(delta: float) -> void:
-	var moved := global_position.distance_to(_last_pos)
-	_last_pos = global_position
-	var want := Vector2(velocity.x, velocity.z).length()
-	if want > 1.0 and moved < want * delta * 0.2:
+func _unstick(delta: float, wanted_speed: float) -> void:
+	var motion := get_position_delta()
+	var moved := Vector2(motion.x, motion.z).length()
+	# Immediately after a collision the next movement request may be just one
+	# tick of acceleration, which is well below normal walking speed.
+	if wanted_speed > 0.05 and moved < wanted_speed * delta * 0.2:
 		_stuck_t += delta
 		if _stuck_t > 0.8:
 			_stuck_t = 0.0
 			_repath = 0.0
+			_wander = 0.0
 			velocity += Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * 3.0
 			if is_on_floor():
 				velocity.y = 4.5

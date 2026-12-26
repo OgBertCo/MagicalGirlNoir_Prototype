@@ -86,6 +86,10 @@ func _model_aabb() -> AABB:
 	return AABB(Vector3(-0.5, 0, -0.5), Vector3(1, 1, 1))
 
 
+func collision_box() -> CollisionShape3D:
+	return _body.get_child(0) as CollisionShape3D if is_instance_valid(_body) else null
+
+
 ## Props with hp are damageable: their static body forwards here through Combat.damageable_of.
 ## Non-metal props with health burn (§6.11); "flammable": false opts out, true opts in.
 func flammable() -> bool:
